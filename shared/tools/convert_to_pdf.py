@@ -16,41 +16,81 @@ from pathlib import Path
 import markdown
 import yaml
 from xhtml2pdf import pisa
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 
 
-# CSS for PDF styling with Chinese font support
-PDF_CSS = """
+# -- Register Chinese TTF font for xhtml2pdf / reportlab --
+_FONT_PATHS = [
+    Path.home() / ".fonts" / "NotoSansTC-Regular.ttf",
+    Path("/usr/share/fonts/truetype/noto/NotoSansTC-Regular.ttf"),
+    Path("/usr/share/fonts/noto-cjk/NotoSansTC-Regular.ttf"),
+]
+
+_CHINESE_FONT_PATH = None
+for _fp in _FONT_PATHS:
+    if _fp.exists():
+        try:
+            pdfmetrics.registerFont(TTFont("NotoSansTC", str(_fp)))
+            _CHINESE_FONT_PATH = str(_fp)
+            print(f"[FONT] Registered NotoSansTC from {_fp}")
+            break
+        except Exception as exc:
+            print(f"[FONT] Failed to register {_fp}: {exc}")
+
+if not _CHINESE_FONT_PATH:
+    print("[FONT] WARNING: No Chinese TTF font found. PDF may show garbled text.")
+    print("[FONT] Install: cp NotoSansTC-Regular.ttf ~/.fonts/")
+
+
+def _build_css() -> str:
+    """Build CSS with the resolved font path."""
+    font_face = ""
+    if _CHINESE_FONT_PATH:
+        font_face = f"""
+@font-face {{
+    font-family: NotoSansTC;
+    src: url({_CHINESE_FONT_PATH});
+}}
+"""
+    return font_face + _PDF_CSS_BODY
+
+
+# CSS body (font-face is prepended dynamically)
+_PDF_CSS_BODY = """
 @page {
     size: A4;
     margin: 2cm;
 }
 
 body {
-    font-family: SimHei;
+    font-family: NotoSansTC, 'Noto Sans TC', SimHei, 'Microsoft JhengHei', sans-serif;
     font-size: 11pt;
     line-height: 1.8;
-    color: #333;
+    color: #151B28;
 }
 
 h1 {
-    font-family: SimHei;
+    font-family: NotoSansTC, SimHei, sans-serif;
     font-size: 24pt;
-    color: #1a2a3a;
+    color: #1E3A5F;
     padding-bottom: 8px;
     margin-top: 30px;
+    border-bottom: 2px solid #BA4D43;
 }
 
 h2 {
-    font-family: SimHei;
+    font-family: NotoSansTC, SimHei, sans-serif;
     font-size: 18pt;
-    color: #1a2a3a;
+    color: #1E3A5F;
     margin-top: 25px;
     padding-left: 12px;
+    border-left: 3px solid #2C918C;
 }
 
 h3 {
     font-size: 14pt;
-    color: #333;
+    color: #151B28;
     margin-top: 20px;
 }
 
@@ -75,7 +115,7 @@ code {
 }
 
 pre {
-    background: #2d2d2d;
+    background: #0F0F0F;
     color: #f8f8f2;
     padding: 15px;
     overflow-x: auto;
@@ -110,12 +150,12 @@ th, td {
 }
 
 th {
-    background: #1a2a3a;
+    background: #152032;
     color: white;
 }
 
 tr:nth-child(even) {
-    background: #f9f9f9;
+    background: #FAFBFC;
 }
 
 ul, ol {
@@ -134,12 +174,19 @@ hr {
 }
 
 strong {
-    color: #1a2a3a;
+    color: #1E3A5F;
 }
 
 a {
-    color: #4dc7af;
+    color: #2C918C;
     text-decoration: none;
+}
+
+hr {
+    border: none;
+    height: 2px;
+    background: #BA4D43;
+    margin: 30px 0;
 }
 """
 
@@ -207,7 +254,7 @@ def convert_md_to_pdf(md_path: Path, output_path: Path) -> None:
         <meta charset="utf-8">
         <title>{md_path.stem}</title>
         <style>
-            {PDF_CSS}
+            {_build_css()}
         </style>
     </head>
     <body>

@@ -1,7 +1,7 @@
-# Module 7：ML / DL / Big Data 前導與學習路徑
+# Module 7：ML 前導與學習路線
 
 **課程總時長：** 3 小時（本課程最終模組）
-**模組定位：** 在 6 個模組建立的資料分析底盤之上，打開前方三條技術縱深的視野，並以五條職涯路線為學員指出離開課程後的下一步。
+**模組定位：** 在六個模組建立的資料分析底盤之上，打開前方三條技術縱深的視野，並以五條職涯路線為學員指出離開課程後的下一步。
 
 > "Machine learning turns patterns into prediction."
 
@@ -11,11 +11,13 @@
 
 這是一門 24 小時課程的最後一塊拼圖。前六個模組建立了：
 
-- Python 語法與資料結構
-- NumPy 數值運算與 tensor 概念
-- pandas 表格處理與 EDA
-- 統計思維與視覺化
-- OOP、模組化與系統底層直覺
+- M0 開場：課程全景與學習心法
+- M1 資料思維：從問題出發看資料
+- M2 Python 基礎：型別、語法、資料結構
+- M3 NumPy：數值運算與 tensor 概念
+- M4 pandas：表格處理與 EDA
+- M5 視覺化：從數字到洞察
+- M6 統計：推論思維與假設檢定
 
 本模組不是全新的開始，而是一次收束與展望：讓學員看清楚自己已站在哪裡，以及前方哪些路是真實可走的。
 
@@ -37,7 +39,7 @@
 2. 正確描述監督式學習的四個要素：特徵、目標、訓練集、測試集
 3. 說明 scikit-learn 在 Python ML 生態中的定位，以及 1.0 版本的里程碑意義
 4. 走完一個完整的建模工作流（分割 → 訓練 → 評估 → 迭代），而不是只知道 `.fit()`
-5. 解釋深度學習為何在學完 NumPy/tensor 概念後更容易理解，而不是從零開始
+5. 解釋深度學習為何在學完 NumPy / tensor 概念後更容易理解，而不是從零開始
 6. 描述 PyTorch 2.0 的定位轉移：從「寫模型」到「編譯優化與效能工程」
 7. 知道 pandas 的邊界在哪裡，以及 Arrow / Polars / DuckDB / PySpark 各自解決什麼規模的問題
 8. 根據自身背景與興趣，選擇一條具體的後續學習路線並說出理由
@@ -50,7 +52,7 @@
 
 | # | 標題 | 核心訊息 | 時段歸屬 |
 |---|------|----------|----------|
-| S01 | 你已經走了多遠 | 回顧六個模組建立的底盤 | Part A 開場 |
+| S01 | 你已經走了多遠 | 回顧七個模組建立的底盤 | Part A 開場 |
 | S02 | ML 不是魔法，是函數逼近 | 解除「AI 神秘化」的心理屏障 | Part A |
 | S03 | 監督式學習的一張圖 | X / y / train / test / feature / target | Part A |
 | S04 | scikit-learn：Python ML 的標準入口 | 里程碑 1.0 的意義 | Part A |
@@ -71,12 +73,12 @@
 
 **講師要點：**
 
-- 前六個模組不是在「學 Python」，而是在建立一套資料工程的共同語言：型別、陣列、表格、視覺化、統計直覺、系統底層
+- 前七個模組不是在「學 Python」，而是在建立一套資料分析的共同語言：型別、陣列、表格、視覺化、統計直覺
 - 這些能力之間彼此相連：pandas 的 DataFrame 背後是 NumPy array；NumPy array 的概念直接對應 PyTorch tensor
 - 你現在能做的事包含：從原始資料到清理、從清理到分析、從分析到洞察、從洞察到視覺化呈現——這本身已是一條完整工作流
 - 本模組的任務不是「把這些也教完」，而是讓你知道「接下來要走的路，底盤已經在這裡了」
 
-**視覺建議：** 一張學習路線圖，六個模組節點已點亮，第七個模組節點（本模組）位於圖的末端，後方分叉出五條路線箭頭，以漸層方式呈現「已完成」與「前方可走」的對比。
+**視覺建議：** 一張學習路線圖，七個模組節點已點亮，第七個模組節點（本模組）位於圖的末端，後方分叉出五條路線箭頭，以漸層方式呈現「已完成」與「前方可走」的對比。
 
 **過渡：** 第一站，打開 ML 的黑盒子。
 
@@ -115,7 +117,29 @@
 
 **視覺建議：** 一張清晰的流程圖，左側是原始 DataFrame，中間用虛線切分成 train / test 兩塊，右側分別接到「訓練模型」和「評估模型」兩個方塊；六個術語用標籤箭頭標注在對應位置。
 
-**過渡：** 有了概念圖，需要一個工具把它變成程式碼——這就是 scikit-learn 存在的理由。
+**過渡：** 有了概念圖，在進入工具之前，先看看業界怎麼組織一個完整的資料科學專案。
+
+---
+
+### S03-B：CRISP-DM — 資料科學專案的業界標準流程
+
+**核心訊息：** CRISP-DM（Cross-Industry Standard Process for Data Mining）是資料科學專案最廣泛使用的流程框架。它不是線性的，而是迭代循環的。
+
+**講師要點：**
+
+- **CRISP-DM 六階段**：
+  1. **Business Understanding（商業理解）**：定義問題。「我們要預測什麼？為什麼？成功的標準是什麼？」— 85% 的資料專案失敗不是因為技術，而是因為問題定義不清
+  2. **Data Understanding（資料理解）**：EDA。看資料長什麼樣、有什麼品質問題、和業務問題的關聯是什麼 — 這就是 M5 教你做的事
+  3. **Data Preparation（資料準備）**：清理、轉換、特徵工程 — 這就是 M4 教你做的事，通常佔整個專案 60-80% 的時間
+  4. **Modeling（建模）**：選模型、訓練、調參 — 接下來 S04-S06 要教的
+  5. **Evaluation（評估）**：模型好不好？不只是看數字，還要回到 Business Understanding 檢查：它真的解決了最初的問題嗎？
+  6. **Deployment（部署）**：模型上線、監控、維護 — 屬於進階課程範疇
+- **關鍵洞察：這不是直線，而是循環**。評估結果可能讓你回到資料準備甚至商業理解重新定義問題
+- 回顧本課程：M1-M6 其實已經走過了 CRISP-DM 的前三個階段。M7 是第四和第五階段的入門
+
+**視覺建議：** CRISP-DM 的經典六角形循環圖，六個階段用箭頭連接成環形，中間標示「資料」。在每個階段旁邊標注對應的課程模組（M1 對應 Business Understanding 思維、M4 對應 Data Preparation、M5 對應 Data Understanding 等）。
+
+**過渡：** 知道了完整流程，現在聚焦在建模這一步——需要一個工具把概念變成程式碼。
 
 ---
 
@@ -209,7 +233,7 @@
 - 過去的 PyTorch：以「動態計算圖」為核心優勢——Debug 方便、研究靈活，但生產部署效能相對弱
 - `torch.compile()`：在保留動態圖靈活性的前提下，加入編譯式優化——在 A100 GPU 上的實測加速可達 30–200%，且不需要修改模型結構
 - 這代表什麼轉變：DL 工程師的職責不再只是「寫出能收斂的模型」，也包括「讓模型在生產環境中跑得快、跑得穩」
-- 對初學者的意義：現在學 PyTorch，不只是學 `nn.Linear` / `nn.ReLU`，而是要有「這段代碼未來要跑在什麼環境」的系統工程直覺
+- 對初學者的意義：現在學 PyTorch，不只是學 `nn.Linear` / `nn.ReLU`，而是要有「這段程式碼未來要跑在什麼環境」的效能直覺。系統層面的細節（GPU 執行模型、分散式訓練架構）在進階課程「系統設計與架構思維」中有完整介紹
 
 **視覺建議：** 一個時間軸，標示 PyTorch 各主要版本的里程碑（1.0 穩定 API → 1.8 分散式 → 2.0 compile 優化）；旁邊附一個最小的程式碼對比：「PyTorch 1.x 的訓練迴圈」vs「加上 `torch.compile()` 的 2.0 版本」，只改一行，效能差異用數字標示。
 
@@ -231,7 +255,7 @@
 
 **視覺建議：** 一個「資料規模梯度」示意圖，X 軸是資料量（MB → GB → TB），Y 軸是工具，每個工具對應一個有效範圍的色塊：pandas（< 1GB）、Polars/DuckDB（1GB–100GB）、PySpark（100GB+）；圖下方加一句說明：「沒有最好的工具，只有對應規模的工具。」
 
-**過渡：** 在這個梯度的末端，PySpark 是 Python 工程師進入大數據世界的主要橋梁。
+**過渡：** 在這個梯度的末端，PySpark 是 Python 工程師進入大數據世界的主要橋樑。
 
 ---
 
@@ -245,11 +269,11 @@
 - 最重要的直覺：PySpark 的 DataFrame API 在語法上和 pandas 非常相似，但執行模型完全不同——pandas 是立即執行（eager），Spark 是延遲執行（lazy），只有在觸發 action 時才真正計算
 - 這個「lazy evaluation」設計是有意義的：Spark 的優化器（Catalyst）在你下達所有指令後，一次性規劃最有效率的執行計畫，而不是一行一行跑
 - 進入 PySpark 的前置條件：理解 Python、熟悉 DataFrame 概念、有基本的 SQL 查詢直覺——你在本課程全部建立了
-- PySpark 不只是「大一點的 pandas」：它背後連接著整個 Hadoop 生態（HDFS、Hive、YARN）和雲端資料倉儲（BigQuery、Databricks、AWS EMR），進入這裡等於進入企業級資料工程的核心
+- PySpark 背後連接著整個 Hadoop 生態（HDFS、Hive、YARN）和雲端資料倉儲（BigQuery、Databricks、AWS EMR），進入這裡等於進入企業級資料工程的核心。分散式執行模型的硬體層細節，在進階課程「系統設計與架構思維」中有完整介紹
 
 **視覺建議：** 一個分散式執行示意圖，左側是「Driver（你的 Python 程式）」，右側是一個叢集方塊，內含三個 Worker 節點，Driver 和叢集之間有雙向箭頭；圖下方用兩個方塊對比「pandas（單機，立即執行）」vs「PySpark（分散式，延遲執行）」，每個方塊各三行特性。
 
-**過渡：** 技術前導結束。現在你站在六條路的交叉口——讓我們把每條路說清楚。
+**過渡：** 技術前導結束。現在你站在五條路的交叉口——讓我們把每條路說清楚。
 
 ---
 
@@ -296,10 +320,10 @@
 
 **講師要點：**
 
-- **雙主線回顧**：這門課從第一天就是兩條線交織進行的——資料與 AI 能力線，以及軟體與系統底層線。這不是偶然的設計，而是因為真實的 AI 工程師需要同時具備這兩種直覺
+- **課程回顧**：這門課從第一天就圍繞著一個核心目標——讓你能獨立完成從原始資料到有意義洞察的完整工作流
 - **里程碑式進步**：從「能讀 CSV」到「能清理資料」到「能做統計分析」到「能建一個分類模型」到「知道當資料規模大了要換什麼工具」——這是一條可以量測的進步曲線
-- **心法一**：「先會寫，再會組；先懂資料，再懂系統；先搭底盤，再碰 AI。」——這個順序不是保守，而是讓你後面走得更快的投資
-- **心法二**：「You didn't learn a tool. You built a foundation.」——工具會換，但資料思維、系統直覺、程式設計能力不會換。你學的是那個不換的部分
+- **心法一**：「先懂資料，再懂模型；先搭底盤，再碰 AI。」——這個順序不是保守，而是讓你後面走得更快的投資
+- **心法二**：「You didn't learn a tool. You built a foundation.」——工具會換，但資料思維、統計直覺、程式設計能力不會換。你學的是那個不換的部分
 - **下一步建議**：選一條路線，找一個真實問題，用你現在的底盤去碰它。碰壁了，你會知道哪裡需要補——那才是真正的學習起點
 
 **視覺建議：** 一張「Before / After」對比投影片，左側列出「開始前你知道什麼」（Python 基礎、可能一點點 pandas），右側列出「現在你能做什麼」（完整 EDA 流程、統計分析、ML 建模工作流、大數據工具選型判斷、五條職涯路線的第一步）；最下方單獨一行大字引用最終心法：
@@ -444,7 +468,7 @@ def benchmark_pandas(filepath: str) -> float:
 
 **典型職位：** 商業分析師、策略分析師、產品數據分析師、BI 工程師、研究分析師
 
-**本課程已建立的前置底盤：** pandas 資料清理、統計基礎（Module 4-5）、視覺化呈現
+**本課程已建立的前置底盤：** pandas 資料清理（M4）、統計基礎（M6）、視覺化呈現（M5）
 
 ---
 
@@ -466,7 +490,7 @@ def benchmark_pandas(filepath: str) -> float:
 
 **典型職位：** 機器學習工程師、資料科學家、推薦系統工程師、風險模型工程師
 
-**本課程已建立的前置底盤：** scikit-learn 工作流（本模組 Part A）、pandas 特徵處理、統計評估直覺
+**本課程已建立的前置底盤：** scikit-learn 工作流（本模組 Part A）、pandas 特徵處理（M4）、統計評估直覺（M6）
 
 ---
 
@@ -484,11 +508,11 @@ def benchmark_pandas(filepath: str) -> float:
 | 卷積神經網路 | CNN 結構、影像特徵提取、ResNet / EfficientNet |
 | 序列模型 | RNN、LSTM、GRU、時序資料建模 |
 | Transformer | 注意力機制、self-attention、BERT / GPT 架構直覺 |
-| 效能工程 | `torch.compile()`、混合精度訓練、分散式訓練基礎 |
+| 效能工程 | `torch.compile()`、混合精度訓練、分散式訓練概念 |
 
 **典型職位：** 深度學習工程師、電腦視覺工程師、NLP 工程師、AI 研究員
 
-**本課程已建立的前置底盤：** NumPy tensor 概念、PyTorch 前導（本模組 Part B）、OOP 設計直覺
+**本課程已建立的前置底盤：** NumPy tensor 概念（M3）、PyTorch 前導（本模組 Part B）、Python 基礎（M2）
 
 ---
 
@@ -510,7 +534,9 @@ def benchmark_pandas(filepath: str) -> float:
 
 **典型職位：** 資料工程師、Data Platform 工程師、MLOps 工程師、Analytics Engineer
 
-**本課程已建立的前置底盤：** pandas 資料處理、PySpark 前導（本模組 Part B）、Python 系統底層直覺（模組 5-6）
+**本課程已建立的前置底盤：** pandas 資料處理（M4）、PySpark 前導（本模組 Part B）、Python 基礎（M2）
+
+> 資料管線的系統底層設計（process 模型、I/O 架構、分散式儲存原理）在進階課程「系統設計與架構思維」中有完整介紹。
 
 ---
 
@@ -532,38 +558,45 @@ def benchmark_pandas(filepath: str) -> float:
 
 **典型職位：** AI 應用工程師、LLM Ops 工程師、GenAI 產品工程師、Conversational AI 工程師
 
-**本課程已建立的前置底盤：** Python OOP（用於 Agent 類別設計）、pandas 資料處理（文件預處理）、Python I/O 與系統直覺（API 整合）
+**本課程已建立的前置底盤：** Python 基礎（M2）、pandas 資料處理（M4）、統計思維（M6）
 
 ---
 
 ## 六、課程收束
 
-### 雙主線旅程回顧
+### 單一路線回顧
 
-這 24 小時的課程從第一天就是兩條線交織進行的：
+這 24 小時的課程以「讓初學者能獨立完成資料分析工作流」為核心目標，一步一步往前推進：
 
 ```
-主線 A：資料與 AI 能力線          主線 B：軟體與系統底層線
-─────────────────────          ─────────────────────
-Python 基礎與型別系統            計算思維與演算法直覺
-NumPy 數值計算                   OOP 與模組化設計
-pandas 表格處理與 EDA            虛擬環境與相依管理
-統計思維與視覺化                  例外處理與 logging
-ML 前導：建模工作流               Process / Thread / Memory
-DL 前導：tensor 到神經網路        CPU / GPU 執行模型
-Big Data 工具選型                 Linux 與 OS 底層直覺
+M0 開場           課程全景與學習心法
+     |
+M1 資料思維       從問題出發，用資料回答問題
+     |
+M2 Python 基礎    型別、語法、資料結構，程式設計的語言
+     |
+M3 NumPy          數值運算與 tensor 概念，陣列的世界
+     |
+M4 pandas         表格處理、清理、EDA，資料的日常工作
+     |
+M5 視覺化         從數字到洞察，讓資料說話
+     |
+M6 統計           推論思維，從樣本到母體的橋樑
+     |
+M7 ML 前導        模型、規模、職涯，打開前方的路
+     |
+     +-- Route A: 統計分析
+     +-- Route B: 機器學習工程
+     +-- Route C: 深度學習
+     +-- Route D: 資料工程
+     +-- Route E: AI 應用 / LLM 工程
 ```
 
-這兩條線的交會點，就是真實 AI 工程的工作現場：
-
-- pandas 大表格 → 連到記憶體管理的直覺
-- PyTorch tensor → 連到 GPU / autograd 的理解
-- DataLoader → 連到 process / I/O 的架構直覺
-- PySpark → 連到分散式執行模型的系統概念
+每一個模組都建立在前一個之上，也為後面打開了新的可能性：pandas 的 DataFrame 背後是 NumPy array；統計思維讓你知道模型評估指標的意義；視覺化讓你能診斷資料問題而不只是跑程式碼。
 
 ### 最終心法
 
-> **先會寫，再會組；先懂資料，再懂系統；先搭底盤，再碰 AI。**
+> **先懂資料，再懂模型；先搭底盤，再碰 AI。**
 
 這個順序不是在叫你慢下來，而是讓你後面走得更快的投資邏輯。很多人在碰 AI 工具的時候卡住，不是因為 AI 太難，而是底盤還沒搭穩。
 
@@ -571,7 +604,38 @@ Big Data 工具選型                 Linux 與 OS 底層直覺
 
 > **"You didn't learn a tool. You built a foundation."**
 
-工具會換，框架會更新，API 會改版，但資料思維、系統直覺、程式設計能力不會換。你在這 24 小時裡學的，是那個不換的部分。
+工具會換，框架會更新，API 會改版，但資料思維、統計直覺、程式設計能力不會換。你在這 24 小時裡學的，是那個不換的部分。
+
+---
+
+## 參考文獻與引用來源
+
+### 機器學習框架
+1. **scikit-learn Official Documentation** — Python 傳統 ML 的標準入口。始於 2007 年 David Cournapeau 的 Google Summer of Code 專案，1.0 版於 2021 年 9 月 24 日發布。[scikit-learn.org](https://scikit-learn.org/)
+2. **scikit-learn 1.0 Release Highlights** — [scikit-learn.org/stable/auto_examples/release_highlights/plot_release_highlights_1_0_0.html](https://scikit-learn.org/stable/auto_examples/release_highlights/plot_release_highlights_1_0_0.html)
+
+### 深度學習
+3. **PyTorch 2.0 Release Blog (March 2023)** — `torch.compile()` 在 163 個開源模型上測試，93% 成功編譯，A100 GPU 上平均訓練加速 43%（Float32 精度 21%、AMP 精度 51%）。[pytorch.org/blog/pytorch-2-0-release](https://pytorch.org/blog/pytorch-2-0-release/)
+4. **PyTorch Official Documentation** — [pytorch.org/docs](https://pytorch.org/docs/)
+
+### CRISP-DM 框架
+5. **Chapman, P., Clinton, J., Kerber, R., Khabaza, T., Reinartz, T., Shearer, C. & Wirth, R. (2000). *CRISP-DM 1.0: Step-by-step Data Mining Guide*.** — CRISP-DM 的原始規格文件，由 NCR、DaimlerChrysler、SPSS、OHRA 聯合制定。[kde.cs.uni-kassel.de/lehre/ws2012-13/kdd/files/CRISPWP-0800.pdf](https://www.kde.cs.uni-kassel.de/lehre/ws2012-13/kdd/files/CRISPWP-0800.pdf)
+6. **Wirth, R. & Hipp, J. (2000). "CRISP-DM: Towards a Standard Process Model for Data Mining."** — CRISP-DM 的學術論文。
+
+### 大數據工具
+7. **PySpark Official Documentation** — Python 操作 Apache Spark 分散式運算。[spark.apache.org/docs/latest/api/python](https://spark.apache.org/docs/latest/api/python/)
+8. **Polars Documentation** — 高效能 DataFrame 引擎。[docs.pola.rs](https://docs.pola.rs/)
+9. **DuckDB Documentation** — 嵌入式 OLAP 資料庫。[duckdb.org/docs](https://duckdb.org/docs/)
+10. **Apache Arrow** — 跨語言欄式記憶體格式。[arrow.apache.org](https://arrow.apache.org/)
+
+### 產業數據
+11. **「85% 的大數據專案失敗」** — 原始來源：Gartner 分析師 Nick Heudecker 於 2017 年表示 Gartner 最初估計的 60% 失敗率「太保守」，實際接近 85%。另見 VentureBeat (2019) 報導：87% 的資料科學專案未能進入生產環境。參見 [designingforanalytics.com/resources/failure-rates-for-analytics-bi-iot-and-big-data-projects-85-yikes](https://designingforanalytics.com/resources/failure-rates-for-analytics-bi-iot-and-big-data-projects-85-yikes/)
+12. **「資料準備佔專案 60-80% 時間」** — CrowdFlower (2016). *Data Science Report*：約 60% 時間用於清理，19% 用於收集。此數據在 Forbes、HBR 等被廣泛引用。Kaggle (2018) *State of Data Science Survey* 報告為 15-25%。實際比例因組織成熟度而異。
+13. **「訓練/測試分割通常為 70-80% / 20-30%」** — 此為 ML 社群廣泛接受的經驗法則。Hastie, T., Tibshirani, R. & Friedman, J. (2009). *The Elements of Statistical Learning*, 2nd Edition. Springer. 第七章討論了交叉驗證與資料分割策略。免費版本：[hastie.su.domains/ElemStatLearn](https://hastie.su.domains/ElemStatLearn/)
+
+### 延伸閱讀
+14. Hastie, T., Tibshirani, R. & Friedman, J. (2009). *The Elements of Statistical Learning*, 2nd Edition. Springer. — ML 理論的標準教科書。
+15. Geron, A. (2022). *Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow*, 3rd Edition. O'Reilly Media. — 實務導向的 ML 入門書。
 
 ### 下一步
 
@@ -592,6 +656,6 @@ Big Data 工具選型                 Linux 與 OS 底層直覺
 |------|------|
 | 模組編號 | M7（最終模組） |
 | 時長 | 3 小時 |
-| 課程位置 | 24 小時課程第 21–24 小時 |
-| 前置模組 | M1–M6（全部模組） |
+| 課程位置 | 24 小時課程第 22–24 小時 |
+| 前置模組 | M0–M6（全部模組） |
 | 後續方向 | 五條職涯路線（Route A–E） |
